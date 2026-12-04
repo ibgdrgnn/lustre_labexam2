@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/tasks/{taskId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function validTask() {
+        let task = request.resource.data;
+        return task.keys().hasAll(['title', 'createdAt', 'updatedAt'])
+          && task.keys().hasOnly(['title', 'createdAt', 'updatedAt'])
+          && task.title is string
+          && task.title.size() > 0 && task.title.size() <= 120
+          && task.title.matches('[\\s\\S]*\\S[\\s\\S]*')
+          && task.createdAt is timestamp
+          && task.updatedAt == request.time;
+      }
+      allow read, delete: if isOwner();
+      allow create: if isOwner() && validTask()
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner() && validTask()
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+  }
+}

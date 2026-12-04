@@ -1,0 +1,24 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "lustre-labexam2",
+          "appId": "1:17276044365:android:9891c230ad8cd4bbe48804",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "lustre-labexam2",
+          "configurations": {
+            "android": "1:17276044365:android:9891c230ad8cd4bbe48804"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
